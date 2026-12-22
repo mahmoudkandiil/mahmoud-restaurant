@@ -1,5 +1,18 @@
 # Mahmoud restaurant v4.0.0 — نظام محاسبة وإدارة المطاعم والمقاهي المتكامل
 
+<p align="center">
+  <a href="https://github.com/mahmoudkandiil/mahmoud-restaurant/releases/latest">
+    <img src="https://img.shields.io/github/downloads/mahmoudkandiil/mahmoud-restaurant/total?label=Downloads&color=16a34a&style=for-the-badge" alt="Total Downloads" />
+  </a>
+  <a href="https://github.com/mahmoudkandiil/mahmoud-restaurant/releases/latest">
+    <img src="https://img.shields.io/github/v/release/mahmoudkandiil/mahmoud-restaurant?label=Release&color=d97706&style=for-the-badge" alt="Latest Release" />
+  </a>
+  <a href="https://github.com/mahmoudkandiil/mahmoud-restaurant/stargazers">
+    <img src="https://img.shields.io/github/stars/mahmoudkandiil/mahmoud-restaurant?label=Stars&color=eab308&style=for-the-badge" alt="Stars" />
+  </a>
+  <img src="https://komarev.com/ghpvc/?username=mahmoudkandiil-mahmoud-restaurant&label=Views&color=2563eb&style=for-the-badge" alt="Total Visitors" />
+</p>
+
 تطبيق سطح مكتب تجاري متكامل (**Electron + React + TypeScript + Express + SQLite**) لإدارة ومحاسبة المطاعم والمقاهي والمخابز بنظام **القيد المزدوج (Double-Entry Accounting)**، ثنائي اللغة بالكامل (**العربية RTL** و **الإنجليزية LTR**)، ويدعم الوضع الليلي والنهاري.
 
 ---
