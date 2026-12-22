@@ -61,9 +61,9 @@ jobs:
           if (-not (Test-Path $nsis)) {
             $nsis = (Get-Command makensis).Source
           }
-          & $nsis installer/mahmoud-restaurant-setup.nsi
+          & $nsis /INPUTCHARSET UTF8 installer\mahmoud-restaurant-setup.nsi
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          & $nsis installer/mahmoud-restaurant-upgrade.nsi
+          & $nsis /INPUTCHARSET UTF8 installer\mahmoud-restaurant-upgrade.nsi
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $setupExe = (Get-Item release/Mahmoud-Restaurant-Setup-*.exe | Select-Object -First 1)
           $upgradeExe = (Get-Item release/Mahmoud-Restaurant-Upgrade-*.exe | Select-Object -First 1)

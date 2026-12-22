@@ -93,8 +93,8 @@ Section "InstallOrUpgrade"
   ${EndIf}
 
   SetOutPath "$INSTDIR"
-  File /r "../release/win-unpacked/*.*"
-  File "../build/icon.ico"
+  File /r "..\release\win-unpacked\*.*"
+  File "..\build\icon.ico"
 
   ; Create / refresh Desktop & Start Menu shortcuts WITH custom icon.ico
   CreateShortcut "$DESKTOP\${APP_NAME}.lnk" "$INSTDIR\${APP_EXE}" "" "$INSTDIR\icon.ico" 0
