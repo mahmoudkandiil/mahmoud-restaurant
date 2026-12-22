@@ -51,23 +51,33 @@ jobs:
             }
           }
 
-      - name: Build NSIS Setup & Upgrade installers
+      - name: Ensure NSIS is installed and build Setup & Upgrade installers
         shell: pwsh
         run: |
-          makensis installer/mahmoud-restaurant-setup.nsi
-          makensis installer/mahmoud-restaurant-upgrade.nsi
-          Compress-Archive -Path release/Mahmoud-Restaurant-Setup-*.exe -DestinationPath release/Mahmoud-Restaurant-Setup-4.0.0.zip -Force
-          Compress-Archive -Path release/Mahmoud-Restaurant-Upgrade-*.exe -DestinationPath release/Mahmoud-Restaurant-Upgrade-4.0.0.zip -Force
+          $nsis = "C:\Program Files (x86)\NSIS\makensis.exe"
+          if (-not (Test-Path $nsis)) {
+            choco install nsis -y --no-progress
+          }
+          if (-not (Test-Path $nsis)) {
+            $nsis = (Get-Command makensis).Source
+          }
+          & $nsis installer/mahmoud-restaurant-setup.nsi
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $nsis installer/mahmoud-restaurant-upgrade.nsi
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $setupExe = (Get-Item release/Mahmoud-Restaurant-Setup-*.exe | Select-Object -First 1)
+          $upgradeExe = (Get-Item release/Mahmoud-Restaurant-Upgrade-*.exe | Select-Object -First 1)
+          Compress-Archive -Path $setupExe.FullName -DestinationPath ($setupExe.FullName -replace '\.exe$','.zip') -Force
+          Compress-Archive -Path $upgradeExe.FullName -DestinationPath ($upgradeExe.FullName -replace '\.exe$','.zip') -Force
+          Get-ChildItem release/Mahmoud-Restaurant-* | Format-Table Name, Length
 
-      - name: Upload installers to GitHub Release
+      - name: Upload installers & compressed archives to GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: pwsh
         run: |
           $tag = if ("${{ github.event_name }}" -eq "workflow_dispatch") { "${{ github.event.inputs.tag }}" } else { "${{ github.ref_name }}" }
-          gh release upload $tag `
-            release/Mahmoud-Restaurant-Setup-*.exe `
-            release/Mahmoud-Restaurant-Upgrade-*.exe `
-            release/Mahmoud-Restaurant-Setup-*.zip `
-            release/Mahmoud-Restaurant-Upgrade-*.zip `
-            --clobber
+          $files = @(Get-ChildItem release/Mahmoud-Restaurant-*.exe, release/Mahmoud-Restaurant-*.zip | ForEach-Object { $_.FullName })
+          Write-Host "Uploading to release ${tag}:"
+          $files | ForEach-Object { Write-Host " - $_" }
+          gh release upload $tag @files --clobber
