@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mahmoud restaurant v4.0.0 — نظام محاسبة وإدارة المطاعم والمقاهي</title>
+    <meta
+      name="description"
+      content="تحميل مجاني لبرنامج Mahmoud restaurant v4.0.0 — نظام محاسبة ونقاط بيع متكامل للمطاعم والمقاهي مع طابعات فرعية مخصصة، قيد مزدوج، ZATCA المرحلة الثانية، منيو QR، وإدارة الفروع."
+    />
+    <meta property="og:title" content="Mahmoud restaurant v4.0.0 — نظام محاسبة وإدارة المطاعم" />
+    <meta
+      property="og:description"
+      content="برنامج سطح مكتب تجاري مفتوح المصدر لويندوز: كاشير، طاولات، طابعات فرعية حرة، محاسبة قيد مزدوج، ZATCA المرحلة الثانية، ومخزون بالوصفات."
+    />
+    <meta property="og:image" content="./logo.png" />
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-bar">
+        <a href="#top" class="brand" id="brand-home-link">
+          <img src="./logo.png" alt="Mahmoud restaurant logo" />
+          <div class="brand-meta">
+            <span>Mahmoud restaurant</span>
+            <span class="brand-sub" data-i18n="brandSub">نظام محاسبة ونقاط بيع المطاعم</span>
+          </div>
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#download" data-i18n="navDownload">التحميل المباشر</a>
+          <a href="#features" data-i18n="navFeatures">المميزات</a>
+          <a href="#quickstart" data-i18n="navQuickstart">بدء التشغيل</a>
+          <a href="https://github.com/mahmoudkandiil/mahmoud-restaurant" target="_blank" rel="noreferrer">GitHub</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button id="theme-toggle" class="btn btn-sm" type="button" aria-label="Toggle theme">🌙</button>
+          <button id="lang-toggle" class="btn btn-sm" type="button">EN</button>
+          <a href="#download" class="btn btn-primary btn-sm" id="nav-download-cta" data-i18n="downloadNow">تحميل مجاني</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="hero-kicker mono" id="release-kicker">v4.0.0 · Windows 10 / 11 (x64) · Open Source</div>
+            <h1 data-i18n="heroTitle">نظام محاسبة ونقاط بيع متكامل لإدارة مطعمك أو مقهاك باحترافية</h1>
+            <p class="hero-lead" data-i18n="heroLead">
+              يعمل محلياً بدون اشتراكات شهرية أو إنترنت دائم: كاشير وطاولات، طابعات فرعية تجارية بتسميات حرة،
+              محاسبة قيد مزدوج متوازنة تلقائياً، فوترة إلكترونية ZATCA المرحلة الأولى والثانية، ومنيو QR للطاولات.
+            </p>
+            <div class="hero-cta">
+              <a
+                id="hero-download-exe"
+                class="btn btn-primary btn-lg"
+                href="https://github.com/mahmoudkandiil/mahmoud-restaurant/releases/download/v4.0.0/Mahmoud-Restaurant-Setup-4.0.0.exe"
+              >
+                ⬇ <span data-i18n="heroBtnExe">تحميل مثبّت ويندوز (Setup .exe)</span>
+              </a>
+              <a
+                id="hero-download-zip"
+                class="btn btn-lg"
+                href="https://github.com/mahmoudkandiil/mahmoud-restaurant/releases/download/v4.0.0/Mahmoud-Restaurant-Setup-4.0.0.zip"
+              >
+                📦 <span data-i18n="heroBtnZip">تحميل النسخة المضغوطة (.zip)</span>
+              </a>
+            </div>
+
+            <div class="metrics-row">
+              <div>
+                <div class="metric-value mono" id="metric-version">v4.0.0</div>
+                <div class="metric-label" data-i18n="metricVer">أحدث إصدار مستقر</div>
+              </div>
+              <div>
+                <div class="metric-value mono" id="metric-downloads">—</div>
+                <div class="metric-label" data-i18n="metricDl">إجمالي التحميلات</div>
+              </div>
+              <div>
+                <div class="metric-value mono">49 / 49</div>
+                <div class="metric-label" data-i18n="metricTests">اختبار محاسبي متوازن</div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="showcase-card" aria-label="System Architecture Preview">
+            <div class="showcase-bar">
+              <div class="showcase-dots"><span></span><span></span><span></span></div>
+              <span class="mono">Mahmoud restaurant v4.0.0</span>
+            </div>
+            <div class="showcase-body">
+              <div class="showcase-row">
+                <div>
+                  <strong data-i18n="card1Title">توجيه الطابعات الفرعية التلقائي</strong>
+                  <div style="font-size: 0.78rem; color: var(--ink-faint);" data-i18n="card1Desc">
+                    شاورما → طابعة الشاورما · عصائر → بار المشروبات · مشاوي → طابعة الجريل
+                  </div>
+                </div>
+                <span class="status-chip amber" data-i18n="card1Tag">تخصيص حر</span>
+              </div>
+              <div class="showcase-row">
+                <div>
+                  <strong data-i18n="card2Title">محرك القيد المزدوج (GL)</strong>
+                  <div style="font-size: 0.78rem; color: var(--ink-faint);" data-i18n="card2Desc">
+                    مبيعات + COGS + ضريبة + خزائن + رواتب — ميزان متوازن 100%
+                  </div>
+                </div>
+                <span class="status-chip" data-i18n="card2Tag">متوازن ✓</span>
+              </div>
+              <div class="showcase-row">
+                <div>
+                  <strong data-i18n="card3Title">الفوترة الإلكترونية ZATCA Phase 2</strong>
+                  <div style="font-size: 0.78rem; color: var(--ink-faint);" data-i18n="card3Desc">
+                    ملفات UBL 2.1 XML + سلسلة SHA-256 (ICV / PIH) + توقيع ECDSA
+                  </div>
+                </div>
+                <span class="status-chip" data-i18n="card3Tag">جاهز للربط</span>
+              </div>
+              <div class="showcase-row">
+                <div>
+                  <strong data-i18n="card4Title">أمان الشبكة والنسخ السحابي</strong>
+                  <div style="font-size: 0.78rem; color: var(--ink-faint);" data-i18n="card4Desc">
+                    تشفير PIN (scrypt) + جلسات Token + مزامنة Google Drive وملخص واتساب
+                  </div>
+                </div>
+                <span class="status-chip" data-i18n="card4Tag">محمي 🔒</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="download">
+        <div class="container">
+          <div class="section-head">
+            <h2 data-i18n="dlHeading">اختر النسخة المناسبة للتحميل المباشر</h2>
+            <p data-i18n="dlSub">
+              جميع الملفات مستضافة مباشرة على GitHub Releases ومبنية آلياً بعد اجتياز كافة الاختبارات المحاسبية.
+            </p>
+          </div>
+
+          <div class="downloads-grid">
+            <article class="dl-card featured">
+              <span class="dl-tag" data-i18n="dlRec">موصى به للتثبيت الجديد</span>
+              <h3 data-i18n="dlSetupTitle">المثبّت الكامل لويندوز (.exe)</h3>
+              <p data-i18n="dlSetupDesc">
+                تثبيت بضغطة واحدة على ويندوز 10 / 11 (64-bit) مع معالج إعداد أولي وقاعدة بيانات محلية مدمجة.
+              </p>
+              <div class="dl-meta mono">
+                <span>Windows x64</span>
+                <span>161 MB</span>
+              </div>
+              <a
+                id="card-download-setup-exe"
+                class="btn btn-primary"
+                href="https://github.com/mahmoudkandiil/mahmoud-restaurant/releases/download/v4.0.0/Mahmoud-Restaurant-Setup-4.0.0.exe"
+                data-i18n="dlBtnExe"
+              >
+                تحميل Setup-4.0.0.exe
+              </a>
+            </article>
+
+            <article class="dl-card">
+              <span class="dl-tag" data-i18n="dlZipTag">ملف مضغوط</span>
+              <h3 data-i18n="dlZipTitle">النسخة الكاملة مضغوطة (.zip)</h3>
+              <p data-i18n="dlZipDesc">
+                نفس المثبّت الكامل داخل ملف ZIP قياسي لتسهيل التحميل عبر المتصفحات أو المشاركة عبر واتساب وتيليجرام.
+              </p>
+              <div class="dl-meta mono">
+                <span>ZIP Archive</span>
+                <span>160 MB</span>
+              </div>
+              <a
+                id="card-download-setup-zip"
+                class="btn"
+                href="https://github.com/mahmoudkandiil/mahmoud-restaurant/releases/download/v4.0.0/Mahmoud-Restaurant-Setup-4.0.0.zip"
+                data-i18n="dlBtnZip"
+              >
+                تحميل Setup-4.0.0.zip
+              </a>
+            </article>
+
+            <article class="dl-card">
+              <span class="dl-tag" data-i18n="dlUpgTag">للمستخدمين الحاليين</span>
+              <h3 data-i18n="dlUpgTitle">حزمة الترقية السريعة (.exe / .zip)</h3>
+              <p data-i18n="dlUpgDesc">
+                تحديث فوري لأي إصدار سابق إلى v4.0.0 خلال ثوانٍ مع الحفاظ التام على جميع فواتيرك وأصنافك وبياناتك.
+              </p>
+              <div class="dl-meta mono">
+                <span>Safe Upgrade</span>
+                <span>2.2 MB</span>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <a
+                  id="card-download-upgrade-exe"
+                  class="btn btn-emerald"
+                  style="flex: 1;"
+                  href="https://github.com/mahmoudkandiil/mahmoud-restaurant/releases/download/v4.0.0/Mahmoud-Restaurant-Upgrade-4.0.0.exe"
+                >
+                  .exe
+                </a>
+                <a
+                  id="card-download-upgrade-zip"
+                  class="btn"
+                  style="flex: 1;"
+                  href="https://github.com/mahmoudkandiil/mahmoud-restaurant/releases/download/v4.0.0/Mahmoud-Restaurant-Upgrade-4.0.0.zip"
+                >
+                  .zip
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-head">
+            <h2 data-i18n="featHeading">كل ما يحتاجه المطعم التجاري في برنامج واحد</h2>
+            <p data-i18n="featSub">
+              مصمم ليناسب المطاعم، محلات الشاورما والمشويات، المقاهي، المخابز، والمطابخ السحابية.
+            </p>
+          </div>
+
+          <div class="features-grid">
+            <article class="feature-card">
+              <div class="feature-num mono">01</div>
+              <h3 data-i18n="f1Title">نقطة بيع سريعة وإدارة طاولات ذكية</h3>
+              <p data-i18n="f1Desc">
+                صالة، سفري، وتوصيل؛ إضافة طلبات جديدة على فاتورة طاولة مفتوحة، دمج ونقل الطاولات، تقسيم الفاتورة، ودفع نقدي، شبكة، آجل، محافظ العملاء، وبطاقات الهدايا.
+              </p>
+            </article>
+            <article class="feature-card">
+              <div class="feature-num mono">02</div>
+              <h3 data-i18n="f2Title">طابعات فرعية تجارية بتسميات حرة</h3>
+              <p data-i18n="f2Desc">
+                أضف وسمّي أي عدد من الطابعات الفرعية (شاورما، مشويات، عصائر، قهوة، مخبز...) مع تخصيص عنوان البون ومقاس الورق 58mm/80mm وعدد النسخ وربط الأقسام أو الأصناف.
+              </p>
+            </article>
+            <article class="feature-card">
+              <div class="feature-num mono">03</div>
+              <h3 data-i18n="f3Title">محاسبة قيد مزدوج وتقارير مالية شاملة</h3>
+              <p data-i18n="f3Desc">
+                شجرة حسابات متكاملة، ميزان المراجعة، قائمة الدخل، الميزانية العمومية، إقرار الضريبة، تقرير الوردية Z-Report، وتصدير واستيراد كامل لملفات Excel.
+              </p>
+            </article>
+            <article class="feature-card">
+              <div class="feature-num mono">04</div>
+              <h3 data-i18n="f4Title">الفوترة الإلكترونية ZATCA المرحلة الأولى والثانية</h3>
+              <p data-i18n="f4Desc">
+                دعم فواتير الأفراد (80mm) والشركات (B2B A4)، توليد ملفات UBL 2.1 XML الموقّعة تشفيرياً بـ ECDSA وسلسلة التجزئة المترابطة ICV و PIH ورمز QR.
+              </p>
+            </article>
+            <article class="feature-card">
+              <div class="feature-num mono">05</div>
+              <h3 data-i18n="f5Title">شاشة مطبخ KDS + منيو QR وتقييمات العملاء</h3>
+              <p data-i18n="f5Desc">
+                شاشة مطبخ حية، شاشة أرقام جاهزية الطلبات للعملاء TV، منيو إلكتروني QR على الواي فاي المحلي، ونظام تقييم فوري من 5 نجوم يرفع الشكاوى فوراً للمدير.
+              </p>
+            </article>
+            <article class="feature-card">
+              <div class="feature-num mono">06</div>
+              <h3 data-i18n="f6Title">المخزون بالوصفات وتنبيهات ارتفاع التكلفة</h3>
+              <p data-i18n="f6Desc">
+                خصم تلقائي لمكونات الوجبات والكومبو وحساب COGS، أوامر شراء ذكية للنواقص، وتنبيهات تلقائية عند ارتفاع سعر أي مادة خام مع اقتراح تعديل سعر البيع.
+              </p>
+            </article>
+            <article class="feature-card">
+              <div class="feature-num mono">07</div>
+              <h3 data-i18n="f7Title">إدارة الفروع والمطبخ المركزي والموارد البشرية</h3>
+              <p data-i18n="f7Desc">
+                مقارنة مبيعات وأرباح الفروع، تحويل المخزون بين المطبخ المركزي والفروع، حضور وانصراف بالـ PIN، سلف ورواتب شهرية، وتصفية عمولات تطبيقات التوصيل.
+              </p>
+            </article>
+            <article class="feature-card">
+              <div class="feature-num mono">08</div>
+              <h3 data-i18n="f8Title">أمان متقدم ونسخ احتياطي سحابي وملخص واتساب</h3>
+              <p data-i18n="f8Desc">
+                تشفير أرقام الـ PIN بخوارزمية scrypt وصلاحيات محمية على السيرفر، نسخ يومي تلقائي ومزامنة مع Google Drive / OneDrive، وملخص إغلاق اليوم للمالك عبر واتساب.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="quickstart">
+        <div class="container">
+          <div class="section-head">
+            <h2 data-i18n="qsHeading">ابدأ العمل في أقل من 3 دقائق</h2>
+            <p data-i18n="qsSub">متوافق مع ويندوز 10 و 11 (64-bit) ويعمل بالكامل على جهازك دون الحاجة لاشتراك سحابي.</p>
+          </div>
+
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-index mono">1</div>
+              <h3 data-i18n="s1Title">حمّل وثبّت البرنامج</h3>
+              <p data-i18n="s1Desc">
+                قم بتحميل ملف <span class="mono">Mahmoud-Restaurant-Setup-4.0.0.exe</span> وشغّله لتثبيت البرنامج وإنشاء أيقونة سطح المكتب.
+              </p>
+            </div>
+            <div class="step-card">
+              <div class="step-index mono">2</div>
+              <h3 data-i18n="s2Title">أكمل الإعداد السريع</h3>
+              <p data-i18n="s2Desc">
+                اختر نوع نشاطك وعملتك وضريبتك، أو سجّل الدخول مباشرة بالرمز الافتراضي <strong class="mono">1234</strong> للوضع التجريبي.
+              </p>
+            </div>
+            <div class="step-card">
+              <div class="step-index mono">3</div>
+              <h3 data-i18n="s3Title">اربط طابعاتك وابدأ البيع</h3>
+              <p data-i18n="s3Desc">
+                أضف طابعاتك الفرعية من الإعدادات، افتح وردية الكاشير، وابدأ بإصدار الفواتير وتقارير الأرباح فوراً.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>Mahmoud restaurant</strong> ·
+          <span data-i18n="footerCopy">مشروع مفتوح المصدر متاح مجاناً للجميع على GitHub</span>
+        </div>
+        <div class="footer-badges">
+          <a href="https://github.com/mahmoudkandiil/mahmoud-restaurant/releases/latest" target="_blank" rel="noreferrer">
+            <img
+              src="https://img.shields.io/github/downloads/mahmoudkandiil/mahmoud-restaurant/total?label=Downloads&color=16a34a&style=flat-square"
+              alt="Downloads"
+            />
+          </a>
+          <a href="https://github.com/mahmoudkandiil/mahmoud-restaurant" target="_blank" rel="noreferrer">
+            <img
+              src="https://img.shields.io/github/stars/mahmoudkandiil/mahmoud-restaurant?label=Stars&color=eab308&style=flat-square"
+              alt="Stars"
+            />
+          </a>
+          <img
+            src="https://komarev.com/ghpvc/?username=mahmoudkandiil-mahmoud-restaurant&label=Views&color=2563eb&style=flat-square"
+            alt="Visitors"
+          />
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const I18N = {
+        ar: {
+          brandSub: 'نظام محاسبة ونقاط بيع المطاعم',
+          navDownload: 'التحميل المباشر',
+          navFeatures: 'المميزات',
+          navQuickstart: 'بدء التشغيل',
+          downloadNow: 'تحميل مجاني',
+          heroTitle: 'نظام محاسبة ونقاط بيع متكامل لإدارة مطعمك أو مقهاك باحترافية',
+          heroLead:
+            'يعمل محلياً بدون اشتراكات شهرية أو إنترنت دائم: كاشير وطاولات، طابعات فرعية تجارية بتسميات حرة، محاسبة قيد مزدوج متوازنة تلقائياً، فوترة إلكترونية ZATCA المرحلة الأولى والثانية، ومنيو QR للطاولات.',
+          heroBtnExe: 'تحميل مثبّت ويندوز (Setup .exe)',
+          heroBtnZip: 'تحميل النسخة المضغوطة (.zip)',
+          metricVer: 'أحدث إصدار مستقر',
+          metricDl: 'إجمالي التحميلات',
+          metricTests: 'اختبار محاسبي متوازن',
+          card1Title: 'توجيه الطابعات الفرعية التلقائي',
+          card1Desc: 'شاورما → طابعة الشاورما · عصائر → بار المشروبات · مشاوي → طابعة الجريل',
+          card1Tag: 'تخصيص حر',
+          card2Title: 'محرك القيد المزدوج (GL)',
+          card2Desc: 'مبيعات + COGS + ضريبة + خزائن + رواتب — ميزان متوازن 100%',
+          card2Tag: 'متوازن ✓',
+          card3Title: 'الفوترة الإلكترونية ZATCA Phase 2',
+          card3Desc: 'ملفات UBL 2.1 XML + سلسلة SHA-256 (ICV / PIH) + توقيع ECDSA',
+          card3Tag: 'جاهز للربط',
+          card4Title: 'أمان الشبكة والنسخ السحابي',
+          card4Desc: 'تشفير PIN (scrypt) + جلسات Token + مزامنة Google Drive وملخص واتساب',
+          card4Tag: 'محمي 🔒',
+          dlHeading: 'اختر النسخة المناسبة للتحميل المباشر',
+          dlSub: 'جميع الملفات مستضافة مباشرة على GitHub Releases ومبنية آلياً بعد اجتياز كافة الاختبارات المحاسبية.',
+          dlRec: 'موصى به للتثبيت الجديد',
+          dlSetupTitle: 'المثبّت الكامل لويندوز (.exe)',
+          dlSetupDesc: 'تثبيت بضغطة واحدة على ويندوز 10 / 11 (64-bit) مع معالج إعداد أولي وقاعدة بيانات محلية مدمجة.',
+          dlBtnExe: 'تحميل Setup-4.0.0.exe',
+          dlZipTag: 'ملف مضغوط',
+          dlZipTitle: 'النسخة الكاملة مضغوطة (.zip)',
+          dlZipDesc: 'نفس المثبّت الكامل داخل ملف ZIP قياسي لتسهيل التحميل عبر المتصفحات أو المشاركة عبر واتساب وتيليجرام.',
+          dlBtnZip: 'تحميل Setup-4.0.0.zip',
+          dlUpgTag: 'للمستخدمين الحاليين',
+          dlUpgTitle: 'حزمة الترقية السريعة (.exe / .zip)',
+          dlUpgDesc: 'تحديث فوري لأي إصدار سابق إلى v4.0.0 خلال ثوانٍ مع الحفاظ التام على جميع فواتيرك وأصنافك وبياناتك.',
+          featHeading: 'كل ما يحتاجه المطعم التجاري في برنامج واحد',
+          featSub: 'مصمم ليناسب المطاعم، محلات الشاورما والمشويات، المقاهي، المخابز، والمطابخ السحابية.',
+          f1Title: 'نقطة بيع سريعة وإدارة طاولات ذكية',
+          f1Desc: 'صالة، سفري، وتوصيل؛ إضافة طلبات جديدة على فاتورة طاولة مفتوحة، دمج ونقل الطاولات، تقسيم الفاتورة، ودفع نقدي، شبكة، آجل، محافظ العملاء، وبطاقات الهدايا.',
+          f2Title: 'طابعات فرعية تجارية بتسميات حرة',
+          f2Desc: 'أضف وسمّي أي عدد من الطابعات الفرعية (شاورما، مشويات، عصائر، قهوة، مخبز...) مع تخصيص عنوان البون ومقاس الورق 58mm/80mm وعدد النسخ وربط الأقسام أو الأصناف.',
+          f3Title: 'محاسبة قيد مزدوج وتقارير مالية شاملة',
+          f3Desc: 'شجرة حسابات متكاملة، ميزان المراجعة، قائمة الدخل، الميزانية العمومية، إقرار الضريبة، تقرير الوردية Z-Report، وتصدير واستيراد كامل لملفات Excel.',
+          f4Title: 'الفوترة الإلكترونية ZATCA المرحلة الأولى والثانية',
+          f4Desc: 'دعم فواتير الأفراد (80mm) والشركات (B2B A4)، توليد ملفات UBL 2.1 XML الموقّعة تشفيرياً بـ ECDSA وسلسلة التجزئة المترابطة ICV و PIH ورمز QR.',
+          f5Title: 'شاشة مطبخ KDS + منيو QR وتقييمات العملاء',
+          f5Desc: 'شاشة مطبخ حية، شاشة أرقام جاهزية الطلبات للعملاء TV، منيو إلكتروني QR على الواي فاي المحلي، ونظام تقييم فوري من 5 نجوم يرفع الشكاوى فوراً للمدير.',
+          f6Title: 'المخزون بالوصفات وتنبيهات ارتفاع التكلفة',
+          f6Desc: 'خصم تلقائي لمكونات الوجبات والكومبو وحساب COGS، أوامر شراء ذكية للنواقص، وتنبيهات تلقائية عند ارتفاع سعر أي مادة خام مع اقتراح تعديل سعر البيع.',
+          f7Title: 'إدارة الفروع والمطبخ المركزي والموارد البشرية',
+          f7Desc: 'مقارنة مبيعات وأرباح الفروع، تحويل المخزون بين المطبخ المركزي والفروع، حضور وانصراف بالـ PIN، سلف ورواتب شهرية، وتصفية عمولات تطبيقات التوصيل.',
+          f8Title: 'أمان متقدم ونسخ احتياطي سحابي وملخص واتساب',
+          f8Desc: 'تشفير أرقام الـ PIN بخوارزمية scrypt وصلاحيات محمية على السيرفر، نسخ يومي تلقائي ومزامنة مع Google Drive / OneDrive، وملخص إغلاق اليوم للمالك عبر واتساب.',
+          qsHeading: 'ابدأ العمل في أقل من 3 دقائق',
+          qsSub: 'متوافق مع ويندوز 10 و 11 (64-bit) ويعمل بالكامل على جهازك دون الحاجة لاشتراك سحابي.',
+          s1Title: 'حمّل وثبّت البرنامج',
+          s1Desc: 'قم بتحميل ملف Mahmoud-Restaurant-Setup-4.0.0.exe وشغّله لتثبيت البرنامج وإنشاء أيقونة سطح المكتب.',
+          s2Title: 'أكمل الإعداد السريع',
+          s2Desc: 'اختر نوع نشاطك وعملتك وضريبتك، أو سجّل الدخول مباشرة بالرمز الافتراضي 1234 للوضع التجريبي.',
+          s3Title: 'اربط طابعاتك وابدأ البيع',
+          s3Desc: 'أضف طابعاتك الفرعية من الإعدادات، افتح وردية الكاشير، وابدأ بإصدار الفواتير وتقارير الأرباح فوراً.',
+          footerCopy: 'مشروع مفتوح المصدر متاح مجاناً للجميع على GitHub',
+        },
+        en: {
+          brandSub: 'Commercial Restaurant POS & Accounting',
+          navDownload: 'Download',
+          navFeatures: 'Features',
+          navQuickstart: 'Quick Start',
+          downloadNow: 'Free Download',
+          heroTitle: 'Complete Restaurant POS & Double-Entry Accounting Suite',
+          heroLead:
+            'Offline-first Windows desktop software with zero monthly subscriptions: POS & tables, unlimited custom sub-printers, automated double-entry GL, ZATCA Phase 1 & 2 UBL XML, and Table QR ordering.',
+          heroBtnExe: 'Download Windows Setup (.exe)',
+          heroBtnZip: 'Download Compressed (.zip)',
+          metricVer: 'Latest Stable Release',
+          metricDl: 'Total Downloads',
+          metricTests: 'Balanced GL Tests',
+          card1Title: 'Automatic Sub-Printer Routing',
+          card1Desc: 'Shawarma → Shawarma Printer · Drinks → Bar · Grills → Grill Station',
+          card1Tag: 'Custom Stations',
+          card2Title: 'Double-Entry Ledger Engine',
+          card2Desc: 'Sales + COGS + VAT + Vaults + Payroll — 100% balanced GL',
+          card2Tag: 'Balanced ✓',
+          card3Title: 'ZATCA Phase 2 E-Invoicing',
+          card3Desc: 'Signed UBL 2.1 XML + SHA-256 ICV/PIH Chain + ECDSA Stamp',
+          card3Tag: 'Fatoora Ready',
+          card4Title: 'LAN Security & Cloud Sync',
+          card4Desc: 'scrypt PIN hashing + Bearer RBAC + Drive Sync & WhatsApp Owner Summary',
+          card4Tag: 'Secured 🔒',
+          dlHeading: 'Direct Public Downloads for Windows',
+          dlSub: 'Hosted directly on GitHub Releases and built automatically after passing all 49 accounting tests.',
+          dlRec: 'Recommended for New Installs',
+          dlSetupTitle: 'Full Windows Installer (.exe)',
+          dlSetupDesc: 'One-click installer for Windows 10 / 11 (64-bit) with setup wizard and embedded local SQLite database.',
+          dlBtnExe: 'Download Setup-4.0.0.exe',
+          dlZipTag: 'ZIP Package',
+          dlZipTitle: 'Full Installer Compressed (.zip)',
+          dlZipDesc: 'Same full Windows Setup inside a standard ZIP archive for easy browser download or sharing.',
+          dlBtnZip: 'Download Setup-4.0.0.zip',
+          dlUpgTag: 'Existing Installations',
+          dlUpgTitle: 'Fast Upgrade Package (.exe / .zip)',
+          dlUpgDesc: 'Upgrade any previous installation to v4.0.0 in seconds while preserving 100% of your invoices and database.',
+          featHeading: 'Everything a Commercial Restaurant Needs in One Suite',
+          featSub: 'Tailored for full restaurants, shawarma & grill shops, cafes, bakeries, and cloud kitchens.',
+          f1Title: 'Fast POS & Interactive Table Floor',
+          f1Desc: 'Dine-in, takeaway, and delivery; append items to open tables, transfer/merge tables, split bills, and pay via Cash, Card, Credit, Wallets, or Gift Cards.',
+          f2Title: 'Unlimited Custom Commercial Sub-Printers',
+          f2Desc: 'Create & rename unlimited station printers (Grill, Shawarma, Drinks, Coffee, Bakery...) with custom ticket headers, 58mm/80mm paper, copies, and category/item routing.',
+          f3Title: 'Double-Entry Accounting & Excel Reports',
+          f3Desc: 'Full chart of accounts, Trial Balance, Income Statement, Balance Sheet, VAT Return, Shift Z-Report, and full Excel (.xlsx) export & product import.',
+          f4Title: 'ZATCA Phase 1 & Phase 2 (UBL 2.1 XML)',
+          f4Desc: 'Supports Simplified B2C (80mm) & Corporate B2B (A4) tax invoices, ECDSA cryptographic signing, sequential ICV/PIH hash chain, and TLV QR.',
+          f5Title: 'Kitchen Display (KDS), Table QR & Guest Ratings',
+          f5Desc: 'Live KDS, Pickup Queue TV screen, local Wi-Fi Table QR self-ordering, and instant 5-star guest ratings with automatic complaint alerts for managers.',
+          f6Title: 'Recipe Inventory & Smart Cost-Spike Alerts',
+          f6Desc: 'Automatic recipe & combo stock deduction, COGS calculation, smart reorder POs, and instant margin-drop alerts with suggested selling prices.',
+          f7Title: 'Multi-Branch, Central Kitchen & HR Payroll',
+          f7Desc: 'Branch profitability comparison, inter-branch & central kitchen stock transfers, PIN attendance, monthly payroll, and delivery app commission settlement.',
+          f8Title: 'Enterprise Security, Cloud Sync & WhatsApp Summary',
+          f8Desc: 'scrypt-hashed PINs, Bearer token RBAC, automated daily local & Google Drive/OneDrive cloud backups, and one-tap daily owner profit reports via WhatsApp.',
+          qsHeading: 'Get Started in Under 3 Minutes',
+          qsSub: 'Compatible with Windows 10 & 11 (64-bit) — runs completely locally with no cloud lock-in.',
+          s1Title: 'Download & Install',
+          s1Desc: 'Download Mahmoud-Restaurant-Setup-4.0.0.exe and run the installer to create your desktop shortcut.',
+          s2Title: 'Complete Quick Setup',
+          s2Desc: 'Pick your business type, currency, and VAT rules, or sign in right away with default PIN 1234.',
+          s3Title: 'Assign Printers & Start Selling',
+          s3Desc: 'Configure your custom sub-printers in Settings, open your cashier shift, and start invoicing immediately.',
+          footerCopy: 'Open-source project freely available for everyone on GitHub',
+        },
+      };
+
+      let lang = 'ar';
+      const applyLang = (next) => {
+        lang = next;
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        document.getElementById('lang-toggle').textContent = lang === 'ar' ? 'EN' : 'عربي';
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (I18N[lang][key]) el.textContent = I18N[lang][key];
+        });
+      };
+
+      document.getElementById('lang-toggle').addEventListener('click', () => {
+        applyLang(lang === 'ar' ? 'en' : 'ar');
+      });
+
+      const themeBtn = document.getElementById('theme-toggle');
+      const setTheme = (t) => {
+        document.documentElement.setAttribute('data-theme', t);
+        themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+        try {
+          localStorage.setItem('mr_landing_theme', t);
+        } catch {}
+      };
+      try {
+        if (localStorage.getItem('mr_landing_theme') === 'dark') setTheme('dark');
+      } catch {}
+      themeBtn.addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        setTheme(cur);
+      });
+
+      // Live GitHub Releases download counter & latest version sync
+      fetch('https://api.github.com/repos/mahmoudkandiil/mahmoud-restaurant/releases')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((releases) => {
+          if (!Array.isArray(releases) || !releases.length) return;
+          const latest = releases[0];
+          if (latest?.tag_name) {
+            document.getElementById('metric-version').textContent = latest.tag_name;
+          }
+          let totalDownloads = 0;
+          for (const rel of releases) {
+            for (const a of rel.assets || []) {
+              totalDownloads += Number(a.download_count || 0);
+            }
+          }
+          document.getElementById('metric-downloads').textContent = totalDownloads.toLocaleString('en-US');
+        })
+        .catch(() => {
+          document.getElementById('metric-downloads').textContent = '100% Free';
+        });
+    </script>
+  </body>
+</html>
