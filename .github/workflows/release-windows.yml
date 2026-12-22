@@ -1,0 +1,73 @@
+name: Build & Publish Windows Installers
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to attach installers to'
+        required: true
+        default: 'v4.0.0'
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run integration & accounting tests (49 tests)
+        run: npm test
+
+      - name: Build client & server
+        run: npm run build
+
+      - name: Package Electron win-unpacked
+        run: npx electron-builder --win --dir
+
+      - name: Copy xlsx runtime dependencies into win-unpacked
+        shell: pwsh
+        run: |
+          $pkgs = @('xlsx','adler-32','cfb','codepage','crc-32','frac','ssf','wmf','word')
+          $dest = 'release\win-unpacked\resources\app\node_modules'
+          New-Item -ItemType Directory -Force -Path $dest | Out-Null
+          foreach ($p in $pkgs) {
+            if (Test-Path "node_modules\$p") {
+              Copy-Item -Recurse -Force "node_modules\$p" "$dest\$p"
+            }
+          }
+
+      - name: Build NSIS Setup & Upgrade installers
+        shell: pwsh
+        run: |
+          makensis installer/mahmoud-restaurant-setup.nsi
+          makensis installer/mahmoud-restaurant-upgrade.nsi
+          Compress-Archive -Path release/Mahmoud-Restaurant-Setup-*.exe -DestinationPath release/Mahmoud-Restaurant-Setup-4.0.0.zip -Force
+          Compress-Archive -Path release/Mahmoud-Restaurant-Upgrade-*.exe -DestinationPath release/Mahmoud-Restaurant-Upgrade-4.0.0.zip -Force
+
+      - name: Upload installers to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: pwsh
+        run: |
+          $tag = if ("${{ github.event_name }}" -eq "workflow_dispatch") { "${{ github.event.inputs.tag }}" } else { "${{ github.ref_name }}" }
+          gh release upload $tag `
+            release/Mahmoud-Restaurant-Setup-*.exe `
+            release/Mahmoud-Restaurant-Upgrade-*.exe `
+            release/Mahmoud-Restaurant-Setup-*.zip `
+            release/Mahmoud-Restaurant-Upgrade-*.zip `
+            --clobber
